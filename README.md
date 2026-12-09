@@ -156,3 +156,29 @@ docker compose down -v
 rm -rf .venv/
 uv sync --all-packages --all-groups
 ```
+
+### Карта эндпоинтов
+
+```mermaid
+flowchart LR
+    C(("👤<br/>Клиент"))
+
+    O["✅ <b>order-service</b> · :8002<br/><small>POST /api/v1/orders<br/>GET /api/v1/orders/{id}<br/>GET /health</small>"]
+    I["✅ <b>inventory-service</b> · :8003<br/><small>GET /health<br/>Kafka consumer</small>"]
+    A["🔒 <b>auth-service</b> · :8001<br/><small>register · login · refresh<br/>logout · jwks</small>"]
+    AD["🔒 <b>admin-service</b> · :8007<br/><small>orders · users · dlq<br/>audit · flags</small>"]
+
+    C ==>|"без auth"| O
+    C -.->|"JWT"| A
+    C -.->|"JWT · RBAC · 2FA"| AD
+
+    classDef done   fill:#d4edda,stroke:#28a745,stroke-width:1.5px,color:#155724
+    classDef future fill:#f8f9fa,stroke:#adb5bd,stroke-dasharray:4 4,color:#6c757d
+    classDef client fill:#fff3cd,stroke:#ffc107,stroke-width:1.5px,color:#856404
+
+    class O,I done
+    class A,AD future
+    class C client
+```
+
+**Легенда:** 🟢 реализовано (Фаза 1) · ⬜ пунктир — план (фазы 3–4). Полные спецификации эндпоинтов — в раскрывающихся секциях ниже.
