@@ -10,8 +10,8 @@ build/
 venv/
 
 # uv lock-файл uv.lock должен быть в репозитории и git
-*.pub
-root_ftorion_user
+*.git
+
 .uv/
 
 # Кэши инструментов
