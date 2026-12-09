@@ -39,16 +39,20 @@ src = ["packages", "services", "tests"]
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "RUF", # ruff-specific (включая RUF006 — забытый await)
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "RUF",  # ruff-specific (включая RUF006 — забытый await)
     "ASYNC", # async-правила
 ]
-
-ignore = ["E501"]  # длину строк контролирует line-length
+ignore = [
+    "E501",    # длину строк контролирует line-length
+    "RUF001",  # ambiguous unicode в string — ложное срабатывание в русском
+    "RUF002",  # ambiguous unicode в docstring
+    "RUF003",  # ambiguous unicode в comment
+]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]  # assert в тестах
