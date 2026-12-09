@@ -124,3 +124,35 @@ flowchart TB
     class KAFKA broker
     class PROM,GRAF,JAEG obs
 ```
+
+### Запуск инфраструктуры
+
+```bash
+docker compose up -d
+```
+
+Первая команда скачает образы (~500 МБ суммарно), дальше — секунды.
+Дождись, пока `postgres`, `kafka` и `redis` станут `healthy`:
+
+```bash
+docker compose ps
+```
+
+### UI для отладки
+
+Пока приложение не поднимается, посмотреть внутрь инфраструктуры можно через веб-интерфейсы:
+
+| Что | URL | Данные для входа |
+|---|---|---|
+| **adminer** (PostgreSQL UI) | http://localhost:8080 | System: `PostgreSQL` · Server: `postgres` · User: `orderflow` · Password: `orderflow` · DB: `orderflow` |
+| **kafka-ui** | http://localhost:8081 | без авторизации, кластер `orderflow` |
+
+### Очистка
+
+Полный сброс окружения (удалит все данные из PostgreSQL и Redis):
+
+```bash
+docker compose down -v
+rm -rf .venv/
+uv sync --all-packages --all-groups
+```
