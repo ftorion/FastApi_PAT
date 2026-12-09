@@ -11,6 +11,7 @@ dependencies = [
     "aiokafka>=0.12",
     "shared-events",
     "pydantic>=2.9",
+    "structlog>=24.1",
 
 ]
 

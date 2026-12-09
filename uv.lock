@@ -1496,6 +1496,7 @@ dependencies = [
     { name = "aiokafka" },
     { name = "pydantic" },
     { name = "shared-events" },
+    { name = "structlog" },
 ]
 
 [package.metadata]
@@ -1503,6 +1504,7 @@ requires-dist = [
     { name = "aiokafka", specifier = ">=0.12" },
     { name = "pydantic", specifier = ">=2.9" },
     { name = "shared-events", editable = "packages/shared-events" },
+    { name = "structlog", specifier = ">=24.1" },
 ]
 
 [[package]]
