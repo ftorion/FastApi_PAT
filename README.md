@@ -1,13 +1,10 @@
-# OrderFlow
+# FastApi_PET
 
 Мой pet-проект для портфолио: распределённая обработка заказов на FastAPI + Kafka.
 Делаю, чтобы на собеседованиях говорить не только про CRUD, но и про то, что
 происходит с заказом, когда брокер недоступен, консьюмер упал или клиент дважды
 нажал «Купить». Репозиторий называется `FastApi_PAT`, потому что создавался
 под конкретную вакансию — не стал переименовывать.
-
-**Статус:** в активной разработке. Фаза 0 (инфраструктура) закрыта, Фаза 1
-(сквозной сценарий заказа) в работе. Смотри `Roadmap` ниже.
 
 ---
 
@@ -60,7 +57,7 @@ flowchart TB
     end
 
     %% ===== Сервисы =====
-    subgraph SVC["⚙️ Services (Фаза 1)"]
+    subgraph SVC["⚙️ Services"]
         direction TB
         ORD["order-service<br/><small>:8002 · REST + consumers</small>"]
         INV["inventory-service<br/><small>:8003 · consumer</small>"]
@@ -75,7 +72,7 @@ flowchart TB
         REDIS[("Redis 7<br/><small>:6379 · read-model, idempotency</small>")]
     end
 
-    %% ===== Observability (Фаза 5) =====
+    %% ===== Observability =====
     subgraph OBS["📊 Observability (план)"]
         direction LR
         PROM["Prometheus"]
@@ -180,5 +177,3 @@ flowchart LR
     class A,AD future
     class C client
 ```
-
-**Легенда:** 🟢 реализовано (Фаза 1) · ⬜ пунктир — план (фазы 3–4). Полные спецификации эндпоинтов — в раскрывающихся секциях ниже.
