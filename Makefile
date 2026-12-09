@@ -30,3 +30,12 @@ down:
 
 migrate:
 	uv run alembic upgrade head
+
+logs:
+	docker compose logs -f --tail=100
+
+ps:
+	docker compose ps
+
+nuke:
+	docker compose down -v
