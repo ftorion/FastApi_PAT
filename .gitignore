@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtualenv
+.venv/
+venv/
+
+# uv lock-файл uv.lock должен быть в репозитории и git
+*.pub
+root_ftorion_user
+.uv/
+
+# Кэши инструментов
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+#локальные env
+.env
+.env.*
+!.env.example
+
+# Логи и coverage
+*.log
+.coverage
+htmlcov/
+
+# Docker / k8s локальные артефакты
+*.pid

@@ -1,0 +1,71 @@
+[project]
+name = "fast-api-pat"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "aiokafka>=0.15.0",
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.166.0",
+    "httpx>=0.29.0",
+    "redis>=8.2.0",
+    "sqlalchemy>=2.1.10",
+    "structlog>=26.1.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv.workspace]
+members = ["packages/*", "services/*"]
+exclude = []
+
+[dependency-groups]
+dev = [
+    "blockbuster>=1.5.29",
+    "hypothesis>=6.170.35",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-timeout>=2.4.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+    "testcontainers>=4.15.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["packages", "services", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "RUF", # ruff-specific (включая RUF006 — забытый await)
+    "ASYNC", # async-правила
+]
+
+ignore = ["E501"]  # длину строк контролирует line-length
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # assert в тестах
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+warn_no_return = true
+disallow_any_unimported = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests", "packages", "services"]
+addopts = "-q"
+timeout = 60

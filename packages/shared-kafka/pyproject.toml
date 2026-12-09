@@ -1,0 +1,22 @@
+[project]
+name = "shared-kafka"
+version = "0.1.0"
+description = "Kafka consumer/producer base classes"
+readme = "README.md"
+authors = [
+    { name = "AndreyE", email = "andr347er@mail.ru" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiokafka>=0.12",
+    "shared-events",
+    "pydantic>=2.9",
+
+]
+
+[tool.uv.sources]
+shared-events = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
